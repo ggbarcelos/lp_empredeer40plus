@@ -240,6 +240,10 @@ a { color: inherit; }
 .confraria-gallery img { aspect-ratio: 2 / 3; }
 .confraria-gallery .confraria-photo-wide img { aspect-ratio: 3 / 2; }
 .confraria-gallery figcaption { min-height: 76px; }
+.confraria-sponsor { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 2.5fr); align-items: center; gap: clamp(20px, 4vw, 52px); margin: clamp(30px, 4vw, 56px) 0 0; padding: clamp(16px, 2.5vw, 32px); border: 1px solid var(--line); background: var(--paper); }
+.confraria-sponsor figcaption { color: var(--muted); font-size: .94rem; line-height: 1.4; }
+.confraria-sponsor strong { display: block; margin-bottom: 4px; color: var(--text); font-size: clamp(1.4rem, 2.8vw, 2.5rem); line-height: 1.08; letter-spacing: -.035em; }
+.confraria-sponsor img { width: 100%; }
 .confraria-invite { margin-top: 30px; font-size: .65rem; }
 .photo-viewer { width: min(1120px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 54px 24px 20px; border: 1px solid #484151; border-radius: 12px; color: #eeeaf2; background: #141117; }
 .photo-viewer::backdrop { background: rgba(5, 4, 8, .9); backdrop-filter: blur(8px); }
@@ -510,6 +514,8 @@ body.is-menu-open .whatsapp-float, body.is-photo-open .whatsapp-float { visibili
   .route-header { font-size: .56rem; }
   .caravan-aside { padding-left: 20px; }
   .confraria-number strong { font-size: 5rem; }
+  .confraria-sponsor { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .confraria-sponsor strong { display: inline; margin: 0; font-size: 1.05rem; letter-spacing: normal; }
   .confraria-gallery { grid-template-columns: 1fr; gap: 24px; }
   .confraria-gallery figcaption { min-height: 0; }
   .photo-viewer { padding-inline: 12px; }

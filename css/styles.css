@@ -83,14 +83,9 @@ a { color: inherit; }
 .section-indicator > span[aria-hidden] { width: 28px; height: 1px; background: var(--gradient); }
 
 /* Full bleed cover keeps both supplied hero layers at their native proportions. */
-.deck-section.hero { padding: var(--nav-height) 0 0; background: #090911; }
-.hero > .section-shell { width: 100%; }
-.hero-sponsor { border-bottom: 1px solid var(--line); background: var(--ink-blue); }
-.hero-sponsor-frame { display: grid; grid-template-columns: 1fr minmax(0, 540px); align-items: center; gap: 24px; padding-block: 18px; }
-.hero-sponsor figcaption { color: var(--muted); font-size: clamp(.88rem, 1.45vw, 1.05rem); line-height: 1.35; }
-.hero-sponsor strong { display: block; margin-bottom: 4px; color: var(--text); font-size: clamp(1.65rem, 3.4vw, 3rem); line-height: 1; letter-spacing: -.035em; }
-.hero-sponsor img { width: 100%; }
-.hero-meta { position: absolute; z-index: 5; top: 17px; right: clamp(24px, 5vw, 90px); display: flex; justify-content: flex-end; gap: 18px; max-width: 300px; color: #e8e5f1; font-size: .63rem; font-weight: 700; letter-spacing: .16em; text-align: right; text-transform: uppercase; }
+.hero { padding: 0; background: #090911; }
+.hero .section-shell { width: 100%; max-width: none; }
+.hero-meta { position: absolute; z-index: 5; top: calc(var(--nav-height) + 17px); right: clamp(24px, 5vw, 90px); display: flex; justify-content: flex-end; gap: 18px; max-width: 300px; color: #e8e5f1; font-size: .63rem; font-weight: 700; letter-spacing: .16em; text-align: right; text-transform: uppercase; }
 .hero-meta span:first-child { display: none; }
 .hero-meta b { margin-left: 10px; color: var(--blue); font-size: 1rem; }
 .hero-frame { background: #0b0b12; }
@@ -245,6 +240,10 @@ a { color: inherit; }
 .confraria-gallery img { aspect-ratio: 2 / 3; }
 .confraria-gallery .confraria-photo-wide img { aspect-ratio: 3 / 2; }
 .confraria-gallery figcaption { min-height: 76px; }
+.confraria-sponsor { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 2.5fr); align-items: center; gap: clamp(20px, 4vw, 52px); margin: clamp(30px, 4vw, 56px) 0 0; padding: clamp(16px, 2.5vw, 32px); border: 1px solid var(--line); background: var(--paper); }
+.confraria-sponsor figcaption { color: var(--muted); font-size: .94rem; line-height: 1.4; }
+.confraria-sponsor strong { display: block; margin-bottom: 4px; color: var(--text); font-size: clamp(1.4rem, 2.8vw, 2.5rem); line-height: 1.08; letter-spacing: -.035em; }
+.confraria-sponsor img { width: 100%; }
 .confraria-invite { margin-top: 30px; font-size: .65rem; }
 .photo-viewer { width: min(1120px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 54px 24px 20px; border: 1px solid #484151; border-radius: 12px; color: #eeeaf2; background: #141117; }
 .photo-viewer::backdrop { background: rgba(5, 4, 8, .9); backdrop-filter: blur(8px); }
@@ -418,7 +417,7 @@ body.is-menu-open .whatsapp-float, body.is-photo-open .whatsapp-float { visibili
   .hero-copy::after { display: none; }
   .hero-copy-art { display: none; }
   .hero-photo { position: relative; order: 2; width: 100%; height: auto; }
-  .hero-live-copy { order: 1; width: 100%; padding: 65px 42px 70px; background: radial-gradient(circle at 90% 10%, rgba(72, 54, 181, .3), transparent 40%), #101013; }
+  .hero-live-copy { order: 1; width: 100%; padding: calc(var(--nav-height) + 65px) 42px 70px; background: radial-gradient(circle at 90% 10%, rgba(72, 54, 181, .3), transparent 40%), #101013; }
   .hero-live-copy h1 { font-size: clamp(4.2rem, 11vw, 7rem); }
   .hero-live-copy p { max-width: 520px; }
   .manifesto-grid, .caravan-layout, .confraria-layout { grid-template-columns: 1fr; }
@@ -466,7 +465,7 @@ body.is-menu-open .whatsapp-float, body.is-photo-open .whatsapp-float { visibili
   .no-js .nav-menu { position: static; display: flex; flex-wrap: wrap; gap: 4px 15px; width: 100%; padding: 0; border: 0; background: transparent; opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
   .no-js .nav-menu a { padding: 5px 0; font-size: .6rem; }
   .no-js .nav-menu .nav-action { padding: 5px; margin: 0; }
-  .no-js .deck-section.hero { padding-top: 0; }
+  .no-js .hero { padding-top: 0; }
 }
 
 @media (max-width: 600px) {
@@ -477,11 +476,10 @@ body.is-menu-open .whatsapp-float, body.is-photo-open .whatsapp-float { visibili
   .section-top .micro-label { font-size: .55rem; letter-spacing: .11em; }
   .section-top .micro-label:last-child { max-width: 115px; }
   .section-heading { margin-bottom: 48px; }
-  .hero-sponsor-frame { grid-template-columns: 1fr; gap: 12px; padding-block: 16px; }
-  .hero-sponsor strong { display: inline; margin: 0 .15em 0 0; font-size: 1.05rem; letter-spacing: normal; }
+  .hero { padding: 0; }
   .hero-meta { font-size: .52rem; letter-spacing: .1em; }
   .hero-meta span:last-child { max-width: 120px; text-align: right; }
-  .hero-live-copy { padding: 48px 25px 54px; }
+  .hero-live-copy { padding: calc(var(--nav-height) + 48px) 25px 54px; }
   .hero-live-copy h1 { font-size: clamp(2.35rem, 12vw, 5rem); }
   .hero-live-copy p { margin-top: 24px; font-size: 1rem; }
   .hero-bar { align-items: start; flex-direction: column; gap: 20px; padding: 26px 24px 34px; }
@@ -516,6 +514,8 @@ body.is-menu-open .whatsapp-float, body.is-photo-open .whatsapp-float { visibili
   .route-header { font-size: .56rem; }
   .caravan-aside { padding-left: 20px; }
   .confraria-number strong { font-size: 5rem; }
+  .confraria-sponsor { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .confraria-sponsor strong { display: inline; margin: 0; font-size: 1.05rem; letter-spacing: normal; }
   .confraria-gallery { grid-template-columns: 1fr; gap: 24px; }
   .confraria-gallery figcaption { min-height: 0; }
   .photo-viewer { padding-inline: 12px; }
